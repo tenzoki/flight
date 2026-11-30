@@ -19,7 +19,7 @@ If the user passed a topic argument (`/flight:help workflow`), jump to that sect
 > 3. Just talk to me: analyse a document, draft something, discuss an idea.
 > 4. When you are done, type `/flight:land` to close the session cleanly.
 >
-> **Commands:** `/flight:start`, `/flight:land`, `/flight:memo`, `/flight:rfp-write`, `/flight:rfp-review`, `/flight:log-activity`, `/flight:cadence`, `/flight:cleanup`, `/flight:archive`, `/flight:unlock`, `/flight:help`. `/flight:help commands` says what each one does.
+> **Commands:** `/flight:start`, `/flight:land`, `/flight:memo`, `/flight:rfp-write`, `/flight:rfp-review`, `/flight:textify`, `/flight:log-activity`, `/flight:cadence`, `/flight:cleanup`, `/flight:archive`, `/flight:unlock`, `/flight:help`. `/flight:help commands` says what each one does.
 >
 > More on one topic: `/flight:help <topic>`, with workflow / commands / files / language / style / tasks.
 
@@ -50,6 +50,8 @@ If the user passed a topic argument (`/flight:help workflow`), jump to that sect
 >
 > **`/flight:rfp-review [file]`** — Checks an RFP with fresh eyes, without the material it was written from, and lists gaps and weak points as numbered questions, the blocking ones first. You answer by number and I work the answers into the RFP.
 >
+> **`/flight:textify <what to do>`** — Works in a `pipeline/` folder inside the folder you are in; "create the pipeline" sets it up. I turn recordings in `raw/audio/` into text, complete rough notes from `raw/notes/` and mark every passage I added as `[ADDED: …]`, convert office files, PDFs and images in `raw/office/` to text when you ask, and build a compact document in `output/` from the text in `raw/text/` when you ask. Recordings need the program Whisper on your computer; without it I say so and do the rest.
+>
 > **`/flight:log-activity`** — Scans this project (git commits, plus the flight-workbench history, decisions, and memos) and writes a dated record to `activity-log-<user>.md` at the project root. If fusion already keeps an activity log here, flight reuses that same file and just adds its own days — no second file. Without git it logs workbench activity only.
 >
 > **`/flight:cadence`** — Reads your session logs (the flight, fusion, and scout workbenches, whichever exist), the activity log, and git, then writes two topic lists to `flight-workbench/cadence-<user>.md`: the topics of the last 7 days, and the recurring themes ranked by how many sessions they keep reappearing in. A higher-level digest on top of `/flight:log-activity`.
@@ -71,6 +73,7 @@ If the user passed a topic argument (`/flight:help workflow`), jump to that sect
 > ├── CLAUDE.md                        ← project language + flight conventions (read every session)
 > ├── <prefix>-<your-deliverable>.md   ← documents flight produces for you (project root, default location)
 > ├── .claude/settings.local.json      ← optional, written by /flight:unlock
+> ├── pipeline/                        ← optional, created by /flight:textify (raw/ for your material, output/ for the documents)
 > └── flight-workbench/                ← internal scaffolding for flight's own tracking
 >     ├── history/                     ← one file per session, the durable record (auto-logged)
 >     ├── decisions/                   ← important choices you asked me to track

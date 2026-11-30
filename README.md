@@ -12,6 +12,7 @@ flight is a flightweight cousin of [fusion](https://github.com/tenzoki/fusion). 
 - **Uses scout for web research when you have it installed.** If the separate [scout](https://github.com/tenzoki/scout) research plugin is installed, pilot hands research across several web sources to it and reads the cited report scout writes to `flight-workbench/research/`; without scout, pilot searches the web itself.
 - **Produces well-styled written outputs.** Markdown by default; also `.pptx`, `.xlsx`, `.docx`, etc. on request. Documents apply a professional-voice stylometric profile so the prose reads cleanly; conversational replies apply a chat-voice profile that keeps them lean and direct; risk analyses, feasibility analyses, and decision support rank their findings by size and close by arguing the case against their own conclusion, and asking for one by name ("treat this as a risk analysis") gets that shape even where flight did not read the request that way. Deliverables land at the **project root** by default (next to `CLAUDE.md`), not inside `flight-workbench/`.
 - **Writes and reviews requests for proposal (RFPs).** `/flight:rfp-write` drafts an RFP from text, a file, or a web page, in the project language, and marks what is missing instead of inventing it. `/flight:rfp-review` checks an RFP without the material it was written from, lists gaps and weak points as numbered questions, and works your answers into the document.
+- **Turns raw material into text, and text into a document.** `/flight:textify` works in a `pipeline/` folder: it transcribes recordings, completes rough notes and marks every passage it added, converts office files, PDFs and images to text, and builds a compact Markdown document that reads without the material beside it.
 - **Tracks open tasks** in `flight-workbench/memos/tasks-<user>.md` — they show up automatically every session. (Not in `CLAUDE.md`, which is shared with other tools.)
 - **Files decisions** when you ask (or when a discussion surfaces an insight worth keeping).
 - **Logs every session** to `flight-workbench/history/`, so the conversation is durable even if you do not use git.
@@ -135,6 +136,7 @@ After that, just talk. When done, `/flight:land` closes the session cleanly.
 | `/flight:memo <text>` | Capture an open task (or a longer memo) |
 | `/flight:rfp-write <source>` | Write a request for proposal (RFP) from text, a file, or a web page, in the project language |
 | `/flight:rfp-review [file]` | Review an RFP blind for gaps and weak points, then work your answers into it |
+| `/flight:textify [request]` | Turn audio, rough notes and office files in `./pipeline/` into text, and the text into a Markdown document |
 | `/flight:log-activity` | Scan project activity into `activity-log-<user>.md` (reuses fusion's log if present) |
 | `/flight:cadence` | Analyse logs into two topic lists — recent (7 days) + recurring by churn — at `flight-workbench/cadence-<user>.md` |
 | `/flight:cleanup` | Strip closed/stale tasks from your task list, archive the strippings |
@@ -149,6 +151,7 @@ your-project/
 ├── CLAUDE.md                        ← project language + flight conventions
 ├── <prefix>-<your-deliverable>.md   ← documents flight produces for you (project root, default location)
 ├── .claude/settings.local.json      ← optional, written by /flight:unlock
+├── pipeline/                        ← optional, created by /flight:textify (raw/ for your material, output/ for the documents)
 └── flight-workbench/                ← internal scaffolding for flight's own tracking
     ├── history/                     ← one file per session (auto-logged)
     ├── decisions/                   ← important choices you tracked
@@ -169,7 +172,7 @@ Default is English. If you work in another language, flight asks once whether to
 ## Requirements
 
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview) v2.0.12 or higher
-- That's it. No git, no Node, no Python required for the core skills. (Producing `.pptx` / `.xlsx` etc. uses Python libraries on request, but you do not need to install them upfront.)
+- That's it. No git, no Node, no Python required for the core skills. (Producing `.pptx` / `.xlsx` etc. uses Python libraries on request, but you do not need to install them upfront.) Transcribing audio with `/flight:textify` needs OpenAI's `whisper` command on your computer; without it that one operation stops with a message and everything else works.
 
 ## License
 
