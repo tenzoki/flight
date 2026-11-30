@@ -10,7 +10,7 @@ allowed-tools: [Read, Edit, Bash, Glob, Agent, Task, AskUserQuestion]
 
 Exactly one case applies, tested in this order:
 
-1. An argument is given: that path.
+1. An argument is given: that path. If it names no file, say so and ask for a path.
 2. Else exactly one `*-rfp-*.md` lies at the project root: that file.
 3. Else several do: ask which, newest first.
 4. Else none does: ask for a path.
@@ -44,18 +44,18 @@ Every `[OPEN:` marker in the file is a blocking finding.
 
 ## Step 3 — Report in chat
 
-Write in the project language. The first line is the first blocking gap: no preamble. Each finding is one numbered line: section, defect, question. Blocking gaps come first. The other questions follow while the reply stays within about 12 lines; beyond that, give their count and list them on request.
+Write in the project language, without preamble. Each finding is one numbered line: section, defect, question. All blocking findings come first; with none, say so first. Wording findings needing a decision follow while the reply stays within about 12 lines; beyond that, give their count and list them on request.
 
 The closing lines carry:
 
-- the number of wording fixes that need no decision, applied when the user says "fix"
+- the number of wording findings that need no decision, fixed when the user says "fix"
 - the note that the user answers by number
 - the not-blind note, where it applies
 
 ## Step 4 — Work the answers in
 
 - For each answer make a targeted edit in the RFP file with Edit. Never regenerate the document: that discards the user's own changes.
-- A finding the user leaves unanswered becomes `[OPEN: <what is missing>]` at its place.
+- Only a blocking finding the user leaves unanswered becomes `[OPEN: <what is missing>]` at its place.
 - Add no metadata block and no review note to the RFP.
 
 Then report the number of edits and of markers left, and offer a second blind pass without running it.
