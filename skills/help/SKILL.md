@@ -50,7 +50,7 @@ If the user passed a topic argument (`/flight:help workflow`), jump to that sect
 >
 > **`/flight:rfp-review [file]`** — Checks an RFP with fresh eyes, without the material it was written from, and lists gaps and weak points as numbered questions, the blocking ones first. You answer by number and I work the answers into the RFP.
 >
-> **`/flight:textify <what to do>`** — Works in a `pipeline/` folder inside the folder you are in; "create the pipeline" sets it up. I turn recordings in `raw/audio/` into text, complete rough notes from `raw/notes/` and mark every passage I added as `[ADDED: …]`, convert office files, PDFs and images in `raw/office/` to text when you ask, and build a compact document in `output/` from the text in `raw/text/` when you ask. Recordings need the program Whisper on your computer; without it I say so and do the rest.
+> **`/flight:textify [request]`** — Works in a `pipeline/` folder inside the folder you are in; "create the pipeline" sets it up. I turn recordings in `raw/audio/` into text, complete rough notes from `raw/notes/` and mark every passage I added as `[ADDED: …]`, convert office files, PDFs and images in `raw/office/` to text when you ask, and build a compact document in `output/` from the text in `raw/text/` when you ask. Recordings need the program Whisper on your computer; without it I say so and do the rest.
 >
 > **`/flight:log-activity`** — Scans this project (git commits, plus the flight-workbench history, decisions, and memos) and writes a dated record to `activity-log-<user>.md` at the project root. If fusion already keeps an activity log here, flight reuses that same file and just adds its own days — no second file. Without git it logs workbench activity only.
 >
