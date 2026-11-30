@@ -12,38 +12,16 @@ If the user passed a topic argument (`/flight:help workflow`), jump to that sect
 
 ## Short overview (default response)
 
-> **Flight is a lightweight AI work companion.** You talk to me, I help — analyzing documents, discussing topics, drafting written outputs (analyses, summaries, plans, slide decks). Deliverables land at your project root, easy to find. Your open tasks and memos (filed via `/flight:memo`) and the durable session record live in `flight-workbench/` — flight's internal scaffolding.
->
-> **Day-to-day flow:**
+> **Flight is a lightweight AI work companion.** You talk to me and I help: I analyse documents, discuss topics, and draft written outputs such as analyses, summaries, plans, slide decks, and requests for proposal. What I produce for you lands at your project root.
 >
 > 1. Open Claude in a folder where you want to work.
 > 2. Type `/flight:start` once to set things up.
-> 3. Just talk to me — analyze a document, draft something, discuss an idea.
+> 3. Just talk to me: analyse a document, draft something, discuss an idea.
 > 4. When you are done, type `/flight:land` to close the session cleanly.
 >
-> **The key files:**
+> **Commands:** `/flight:start`, `/flight:land`, `/flight:memo`, `/flight:rfp-write`, `/flight:rfp-review`, `/flight:log-activity`, `/flight:cadence`, `/flight:cleanup`, `/flight:archive`, `/flight:unlock`, `/flight:help`. `/flight:help commands` says what each one does.
 >
-> - `<prefix>-<your-doc>.<ext>` at the project root — analyses, drafts, summaries, slide decks, anything flight produces for you. Default location for all user-requested deliverables.
-> - `CLAUDE.md` — project language + flight conventions (in your project root). Read at every session start. (Your tasks and memos are not here — they live under `flight-workbench/memos/`.)
-> - `flight-workbench/history/` — every session is logged here.
-> - `flight-workbench/decisions/` — important choices you asked me to track.
-> - `flight-workbench/memos/` — your open tasks (`tasks-<user>.md`) and memos (`memos-<user>.md`), filed via `/flight:memo` only (not deliverables).
->
-> **The slash commands:**
->
-> | Command | Use it when |
-> |---|---|
-> | `/flight:start` | First time in a project, or to refresh the setup |
-> | `/flight:land` | Closing the session — summary + cleanup |
-> | `/flight:memo` | Capture an open task or a longer note |
-> | `/flight:log-activity` | Write a dated activity log to `activity-log-<user>.md` |
-> | `/flight:cadence` | See your work cadence — recent topics + recurring themes |
-> | `/flight:cleanup` | Trim closed/stale tasks from your task list |
-> | `/flight:archive` | Move old files into the archive folder |
-> | `/flight:unlock` | Stop the permission prompts (one-time per project) |
-> | `/flight:help` | This. With an optional topic — try `/flight:help workflow` |
->
-> Want more detail on any of these? Tell me, or run `/flight:help <topic>`. Topics: workflow / commands / files / language / style / tasks.
+> More on one topic: `/flight:help <topic>`, with workflow / commands / files / language / style / tasks.
 
 ## Topic: workflow
 
@@ -67,6 +45,10 @@ If the user passed a topic argument (`/flight:help workflow`), jump to that sect
 > **`/flight:land`** — Closes the session: writes a summary to history and carries unresolved tasks forward into `flight-workbench/memos/tasks-<user>.md`. It does not touch CLAUDE.md (that file is shared with other tools).
 >
 > **`/flight:memo <text>`** — Quick capture. Short imperative ("call Stefan about the schema") becomes an open task in `flight-workbench/memos/tasks-<user>.md`. Longer text becomes a memo in `flight-workbench/memos/memos-<user>.md`. If unsure, I will ask.
+>
+> **`/flight:rfp-write <text, file, or web address>`** — Writes a request for proposal (RFP) from your notes, a file, or a web page, in your project language. I ask once for what a bidder cannot do without (budget, deadlines, evaluation criteria, contact) and mark anything still missing as `[OPEN: …]` instead of inventing it. The RFP lands at your project root.
+>
+> **`/flight:rfp-review [file]`** — Checks an RFP with fresh eyes, without the material it was written from, and lists gaps and weak points as numbered questions, the blocking ones first. You answer by number and I work the answers into the RFP.
 >
 > **`/flight:log-activity`** — Scans this project (git commits, plus the flight-workbench history, decisions, and memos) and writes a dated record to `activity-log-<user>.md` at the project root. If fusion already keeps an activity log here, flight reuses that same file and just adds its own days — no second file. Without git it logs workbench activity only.
 >

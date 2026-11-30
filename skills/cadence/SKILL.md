@@ -140,11 +140,6 @@ Overwrite the file each run — it is a fresh snapshot, not an append log. Struc
 ```markdown
 # Cadence — <$USER>
 
-**Generated:** <YYYY-MM-DD HH:MM, from `date`>
-**Yesterday window:** <yday_start> → <today><!-- append " (Fri–Sun collapsed)" when today is Monday -->
-**Recent window:** <week_start> → <today> (7 days)
-**Sources scanned:** <e.g. fusion-workbench/history (14), git (37 commits); flight-workbench: absent, scout-workbench: absent, activity-log: none>
-
 ## Topics — yesterday
 
 <!-- window [yday_start, today]. When today is Monday, render the heading as "## Topics — yesterday (Fri–Sun)" -->
@@ -176,6 +171,11 @@ _No theme recurs across two or more sessions yet._
 ## Notes
 
 - <caveats: absent workbenches, undated files fallen back to mtime, activity-log location found, anything ambiguous>
+
+**Generated:** <YYYY-MM-DD HH:MM, from `date`>
+**Yesterday window:** <yday_start> → <today><!-- append " (Fri–Sun collapsed)" when today is Monday -->
+**Recent window:** <week_start> → <today> (7 days)
+**Sources scanned:** <e.g. fusion-workbench/history (14), git (37 commits); flight-workbench: absent, scout-workbench: absent, activity-log: none>
 ```
 
 ### 8. Report to the user

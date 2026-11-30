@@ -58,8 +58,7 @@ Append a `## Summary` section to the active session history file. Get the `**End
 
 ## Summary
 
-**Ended:** <YYYY-MM-DD HH:MM>
-**Duration:** <approx start-to-end>
+<One sentence: what this session achieved>
 
 ### What we worked on
 
@@ -82,6 +81,9 @@ Append a `## Summary` section to the active session history file. Get the `**End
 - <task line 2>
 
 (omit section if none)
+
+**Ended:** <YYYY-MM-DD HH:MM>
+**Duration:** <approx start-to-end>
 ```
 
 Then update the `**Status:**` line at the top of the file from `active` to `complete`.
