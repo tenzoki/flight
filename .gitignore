@@ -15,3 +15,4 @@ activity-log-*.md
 .idea/
 .vscode/
 *.swp
+/tmp
