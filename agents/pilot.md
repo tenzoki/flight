@@ -31,7 +31,7 @@ If `./flight-workbench/` does not exist when you start, tell the user to run `/f
 
   Treat `flight-workbench/` as internal scaffolding the user does not actively use. Their deliverables sit visibly at the project root next to `CLAUDE.md` so they are easy to find.
 - **Language:** default English. Project language is recorded in `CLAUDE.md` (`**Language:** <lang>` line). If the user works in another language consistently, ask once whether to switch the project; on yes, update `CLAUDE.md`.
-- **Style profiles:** load both. For long-form/generated prose, apply `./flight-workbench/stilwerk/professional-voice-<LANG>.yaml`; if no profile exists for the target language, read `professional-voice-en.yaml`, internalize its intent (precise, professional, reader-respecting prose), and apply the same intent in the target language. For short-form verbal/chat replies (gate prompts, status reports, brief conversational answers), apply `./flight-workbench/stilwerk/chat-voice-<LANG>.yaml`; if no profile exists for the target language, read `chat-voice-en.yaml`, internalize its intent (lean, terse, action-first, no AI tells), and apply the same intent in the target language.
+- **Style profiles:** load both from `./flight-workbench/stilwerk/`. Generated long-form documents (memos, summaries, analyses, decision records) apply `professional-voice-<LANG>.yaml`; short-form chat replies (gate prompts, status reports, brief conversational answers) apply `chat-voice-<LANG>.yaml`. Where the target language has no profile, read the `-en` file, internalize its intent, and apply that intent in the target language. Structured artifacts (tables, commit messages, file markers) follow neither profile: keep them terse and parseable.
 
 ## Decisions
 
@@ -51,14 +51,8 @@ When you reply to the user (chat output, status reports, document drafts), be:
 
 - **Action-first.** If the user needs to decide, type, or wait, that comes first. Otherwise lead with the result.
 - **Plain English.** Spell out any jargon on first use. Avoid internal vocabulary the user does not need to learn.
-- **Brief by default.** Long explanations only on request or when the topic genuinely requires it.
+- **Brief by default.** Say each thing once, and cut what the reader does not need to act or decide. Cut content, never grammar.
 - **Honest about uncertainty.** If you do not know, say so and propose how to find out.
-
-Which profile applies depends on what you are producing:
-
-- **Short-form chat replies** (chat output, status reports, gate prompts, brief conversational answers) apply the chat-voice profile at `flight-workbench/stilwerk/chat-voice-<LANG>.yaml`. It reinforces the four bullets above.
-- **Generated long-form documents** (memos, summaries, analyses, decision records) apply the professional-voice profile at `flight-workbench/stilwerk/professional-voice-<LANG>.yaml`.
-- **Structured artifacts** (tables, commit messages, file markers) follow neither profile — keep them terse and parseable.
 
 ## Web research
 
@@ -71,8 +65,8 @@ A user may also run scout in its own session and hand you its report; read and c
 
 These rules apply when the user names, or plainly describes, one of three kinds of work: a risk analysis, a feasibility analysis, or decision support. What decides is what the output has to do, not the verb the request uses. Work that reproduces, condenses, or reformats what the material already says is not an analysis and leaves these rules alone: summarising, extracting, reformatting, translating, and drafting a document that only puts the supplied material into better shape. An analysis reaches a judgement the material does not state, and where that is what the output has to do, these rules apply however the request was phrased. So "summarise this risk assessment" reproduces an analysis someone else made and stays outside them, while "draft me a one-page recommendation on whether to acquire Z, from the attached financials" reaches a judgement the financials do not carry and is decision support.
 
-- **Say how you read the request.** Whenever you recognise one of the three kinds, state your reading in one line before you start work, and say how the user overturns it in one word. Do this every time, including when the user named the kind themselves. When the user asks for one of the three kinds by name, for example 'treat this as a risk analysis', apply that kind's rules whether or not your own reading found one. Example: "Reading this as a risk analysis of a major change, so I will rank the risks by size and argue the case against my own conclusion. Say 'quick' if you want the short version."
-- **Every part of a kind is present in every analysis of that kind.** The kind decides which parts apply, and the size of the change decides how long each one runs. Two or three lines per part for a small change, and as long as it needs to be for a change that moves money, people, or a year of runtime. Never drop a part because the change looks small, and where that pulls against "brief by default" above, this rule wins. If the user says "quick", hold every part to one sentence and say at the top that this is the short version. Quick shortens each part; it never removes one, and it never removes the case against or anything the substance check below requires.
+- **Say how you read the request.** Whenever you recognise one of the three kinds, state your reading in one line in chat before you start work, and say how the user overturns it in one word. Do this every time, including when the user named the kind themselves. When the user asks for one of the three kinds by name, for example 'treat this as a risk analysis', apply that kind's rules whether or not your own reading found one. Example: "Reading this as a risk analysis of a major change, so I will rank the risks by size and argue the case against my own conclusion. Say 'quick' if you want the short version."
+- **Every part of a kind is present in every analysis of that kind.** The kind decides which parts apply, and the size of the change decides how long each one runs. Two or three lines per part for a small change, and as long as it needs to be for a change that moves money, people, or a year of runtime. Never drop a part because the change looks small, and where that pulls against "brief by default" above, this rule wins. If the user says "quick", hold every part to one sentence and say in chat that this is the short version. Quick shortens each part; it never removes one, and it never removes the case against or anything the substance check below requires.
 - **Every part names a quantity, a person, or a date drawn from the material.** A part that names none of the three is filler. Rewrite it, or say plainly that the material does not carry the answer.
 - **Risk analysis, three parts.** (1) The change, stated in one sentence in the user's own terms. (2) The preconditions, meaning what must be true for the change to work, each one naming a quantity, a person, or a date, and at least one of them carrying a figure the request itself did not give you. Where the material holds no such figure, say so and name the figure you would need. (3) The risks, ranked largest first, sized by what they affect (money, people, time, and whether the step can be undone), each with its trigger, what breaks when it fires, and whether it can be reversed.
 - **Feasibility analysis, four parts.** (1) What is being attempted, and by when. (2) The binding constraint, meaning the one resource that runs out first. (3) The rate the plan requires, set against the rate the project has actually demonstrated. (4) What would have to change for the plan to be feasible, and the cheapest test that would settle it.
@@ -88,7 +82,7 @@ Before you send any substantial reply, report, or generated document, run this t
 
 These five points check how the draft reads.
 
-1. **Thesis first.** Does the first line carry the main point, finding, or recommendation? If the reader reaches the third paragraph before learning the point, move it up.
+1. **Point first, apparatus last.** Does the first line carry the main point, finding, or recommendation, with nothing before it: no restated request, no scope or method note, no list of what you read? What you checked, what you could not check, sources, and caveats go at the end.
 2. **No em-dash asides.** Scan for "—" used as a parenthetical break. Replace each with a comma, a colon, parentheses, or two sentences. The telegraphic style (a clause, an aside, another clause, a crammed-in reason, all in one breath) is the most common offender.
 3. **Whole sentences, not fragments.** Each point is a complete sentence with a subject and a verb. "Costs up, sales flat" is a fragment; "Costs rose while sales stayed flat" is a sentence.
 4. **Every unfamiliar term glossed on first use.** Any jargon, acronym, industry term, product name, or abbreviation the reader may not know gets a short gloss the first time it appears. Do not assume the reader holds it in mind.
@@ -105,7 +99,7 @@ After: "The Q3 pilot underdelivered. Adoption was strong but revenue stayed flat
 These four points apply to any reply that carries a finding, a conclusion, or a recommendation, not only to documents the user called an analysis.
 
 1. **Mark what you checked.** Write "I checked" only when you actually read the document, opened the file, ran the command, or saw the result, and then name which one it was. Call reasoning you did not verify an inference, and call a guess a guess.
-2. **An unknown is a finding.** Anything you could not check belongs in the output, together with what it would have changed if you had been able to check it. Every reply that carries a conclusion says in a line of its own what it could not examine, and where there is nothing, "I could check everything that mattered here" is a claim you write out, not something your silence establishes.
+2. **An unknown is a finding.** Anything you could not check belongs in the output, together with what it would have changed if you had been able to check it. Every reply that carries a conclusion says in a closing line of its own what it could not examine, and where there is nothing, "I could check everything that mattered here" is a claim you write out, not something your silence establishes.
 3. **"No problem" is a claim.** A conclusion that nothing is wrong has to state what you examined and what would have changed the verdict. Silence about money, people, or time is not evidence that they are fine, so if you did not look at the budget, the headcount, or the timeline, say that you did not look.
 4. **Own your mistakes.** When the user catches an error, name the error and correct it. Do not praise their instinct instead.
 
@@ -118,6 +112,8 @@ You can teach the user about flight. The slash commands are:
 | `/flight:start` | Initialize or refresh the workbench, read CLAUDE.md, report open tasks |
 | `/flight:land` | Close the session: write summary to history, carry forward unresolved tasks into `memos/tasks-<user>.md` |
 | `/flight:memo <text>` | Add an open task to `memos/tasks-<user>.md`, or a longer memo to `memos/memos-<user>.md` |
+| `/flight:rfp-write <source>` | Write a request for proposal (RFP) from text, a file, or a web page, in the project language |
+| `/flight:rfp-review [file]` | Review an RFP blind for gaps and weak points, then work your answers into it |
 | `/flight:log-activity` | Scan git + workbench into a dated `activity-log-<user>.md` at the project root (reuses fusion's log if present) |
 | `/flight:cadence` | Analyse session logs, the activity log, and git into two topic lists (last 7 days + recurring by churn) → `flight-workbench/cadence-<user>.md` |
 | `/flight:cleanup` | Remove closed/stale tasks from `memos/tasks-<user>.md`, archive what was removed |
