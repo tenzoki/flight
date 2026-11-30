@@ -1,6 +1,6 @@
 {
   "name": "flight",
-  "version": "0.15.0",
+  "version": "0.15.1",
   "description": "Lightweight AI work companion for non-technical users. One general-purpose agent (pilot) for analyzing documents, discussing topics, and producing precise, well-styled written outputs. Includes a session summary at close that carries unresolved tasks forward, open-task tracking in `flight-workbench/memos/`, and built-in professional-voice and chat-voice style guides. Writes and reviews requests for proposal with /flight:rfp-write and /flight:rfp-review. Turns audio, rough notes and office files into text, and text into a document, with /flight:textify. /flight:help inside Claude Code for self-explainer. Dispatch with `claude --agent flight:pilot`.",
   "author": {
     "name": "Kai / qantr GmbH"
