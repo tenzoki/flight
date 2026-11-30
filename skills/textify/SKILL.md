@@ -67,10 +67,11 @@ Shared by notes and document. Their source is the notes file, or `raw/text/` for
 
 - Every passage whose content is not in the source is wrapped as `[ADDED: <text>]`, whether the assistant supplied it or the user's context did, prefix literal in every language, text in the language of the file written.
 - A correction from the context replaces the wording it corrects and is wrapped the same way.
+- Writing out an abbreviation the author would read the same way is language work, unmarked; explaining what a term means is an addition.
 
 ## Audio
 
-First list the sources and set aside those already converted. With none left, the source-folder rules apply and Whisper is not tested. Else test `command -v whisper`.
+First list the sources and set aside those already converted. With none left, Whisper is not tested: set-aside files are listed as already converted, and only a folder without files is reported empty. Else test `command -v whisper`.
 
 - **Absent:** write nothing for audio. Say in plain words, in the project language, that transcribing needs the program Whisper, which is not installed on this computer, and that a transcript made elsewhere can go into `raw/text/`. The other named operations still run.
 - **Present:** say first that a transcription can take about as long as the recording, and that the first one on a computer also downloads Whisper's speech model once, which can take several minutes and over a gigabyte of disk space. Then run one command per file, `whisper "<file>" --output_format txt --output_dir "<a fresh folder from mktemp -d>"`, with `--language <code>` only when the user named the recording's language and no `--model` flag. Read the resulting `.txt`: empty or not coherent speech is untranscribable; the report suggests naming its language. Else move it to its target. Remove the scratch folder.
@@ -86,7 +87,9 @@ A kept transcript is the tool's output unchanged: no correction, no context.
 
 ## Office files
 
-Write all text in reading order, tables as rows, speaker notes included. Each page, slide or sheet, the first included, opens with a line of its own naming it in the source's language: `Page 2`, `Slide 3: <its title, if any>`, `Sheet: <its name>`. Nothing summarised, nothing added.
+Write all text in reading order, tables as rows. Each page, slide or sheet, the first included, opens with a line of its own naming it in the source's language: `Page 2`, `Slide 3: <its title, if any>`, `Sheet: <its name>`. A slide's title stands only in that line; its speaker notes follow its text after a line `Speaker notes:` in the source's language. Nothing summarised, nothing added.
+
+Converter output is reshaped to this form: `NaN` for an empty cell, converter comments and table markup are dropped.
 
 An image becomes its visible text, verbatim and in reading order, then what it shows that is not text as `[IMAGE: <description>]`, prefix literal.
 
@@ -100,11 +103,11 @@ Pictures embedded inside Office files are not read.
 - **File:** `./pipeline/output/<prefix>-<topic>.md`, prefix from `date +"${FLIGHT_FILE_PREFIX:-%Y-%m-%d_%H-%M}"`. A file in `output/` is never overwritten: an existing name gets `-2`, `-3`, … before `.md`.
 - **Shape:** the title, then an opening paragraph whose first sentence carries the main point. Sections by subject, not by source file. No metadata block, preamble or naming of the sources before the end.
 - **Precise:** figures, dates and names as the text gives them, or as the context corrects them under Added content. Nothing invented. Where sources contradict each other, both are stated.
-- **Added or unknown is marked:** added content, a gloss the text does not give included, as under Added content. What needs a guess (a date without year or anchor, "by Friday", a role mentioned without the person who holds it) stays as given, followed by `[OPEN: <what is missing>]`, prefix literal, text in the document's language. A person named without a role needs no mark.
+- **Added or unknown is marked:** added content, a gloss the text does not give included, as under Added content. What needs a guess (a date without year or anchor, "by Friday", a role mentioned without the person who holds it) stays as given, followed by `[OPEN: <what is missing>]`, prefix literal, text in the document's language. Dates missing the same year or anchor share one mark, at the first, naming them all. A person named without a role needs no mark.
 - **Compact:** each fact once. No speech filler, repetition or small talk from transcripts.
-- **Readable without context:** no reference to "the recording", "the notes" or "as discussed". Abbreviations and internal terms glossed at first use, people named with their role where the text gives one, dates absolute where the text allows.
+- **Readable without context:** no reference to "the recording", "the notes" or "as discussed". Abbreviations written out and internal terms glossed at first use, people named with their role where the text gives one, dates absolute where the text allows.
 - **Marks:** an `[ADDED: …]` passage may be left out like any content; what is carried from it keeps its mark. An `[IMAGE: …]` description is carried only where it states something the document needs, and then unchanged.
-- **Metadata:** last in the file and only there. A `---` rule, then `**Key:** value` lines, keys in the document's language: the time generated (from `date +"%Y-%m-%d %H:%M"`); the source files as paths below `pipeline/`; the context used, or that none was; and, each only when the document holds them, the number of `[ADDED:` passages with one sentence, quoting no mark, saying the assistant or the user's context supplied them, not the source, and the number of `[OPEN:` marks.
+- **Metadata:** last in the file and only there. A `---` rule, then `**Key:** value` lines, keys in the document's language: the time generated (from `date +"%Y-%m-%d %H:%M"`); the source files as paths below `pipeline/`; the context used, or that none was, adding, when a source holds `[ADDED:` passages, that an earlier stage may have used context of its own; and, each only when the document holds them, the number of `[ADDED:` passages with one sentence, quoting no mark, saying the assistant or the user's context supplied them, not the source, and the number of `[OPEN:` marks.
 
 ## Context
 
