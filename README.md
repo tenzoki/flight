@@ -11,6 +11,7 @@ flight is a flightweight cousin of [fusion](https://github.com/tenzoki/fusion). 
 - **Analyzes documents and discusses topics.** Bring a PDF, a spec, a transcript — talk it through, get a summary, draft a response.
 - **Uses scout for web research when you have it installed.** If the separate [scout](https://github.com/tenzoki/scout) research plugin is installed, pilot hands research across several web sources to it and reads the cited report scout writes to `flight-workbench/research/`; without scout, pilot searches the web itself.
 - **Produces well-styled written outputs.** Markdown by default; also `.pptx`, `.xlsx`, `.docx`, etc. on request. Documents apply a professional-voice stylometric profile so the prose reads cleanly; conversational replies apply a chat-voice profile that keeps them lean and direct; risk analyses, feasibility analyses, and decision support rank their findings by size and close by arguing the case against their own conclusion, and asking for one by name ("treat this as a risk analysis") gets that shape even where flight did not read the request that way. Deliverables land at the **project root** by default (next to `CLAUDE.md`), not inside `flight-workbench/`.
+- **Writes and reviews requests for proposal (RFPs).** `/flight:rfp-write` drafts an RFP from text, a file, or a web page, in the project language, and marks what is missing instead of inventing it. `/flight:rfp-review` checks an RFP without the material it was written from, lists gaps and weak points as numbered questions, and works your answers into the document.
 - **Tracks open tasks** in `flight-workbench/memos/tasks-<user>.md` — they show up automatically every session. (Not in `CLAUDE.md`, which is shared with other tools.)
 - **Files decisions** when you ask (or when a discussion surfaces an insight worth keeping).
 - **Logs every session** to `flight-workbench/history/`, so the conversation is durable even if you do not use git.
@@ -132,6 +133,8 @@ After that, just talk. When done, `/flight:land` closes the session cleanly.
 | `/flight:start` | Set up or refresh the workbench, read CLAUDE.md, show open tasks |
 | `/flight:land` | Close the session — summary to history, carry forward unresolved tasks |
 | `/flight:memo <text>` | Capture an open task (or a longer memo) |
+| `/flight:rfp-write <source>` | Write a request for proposal (RFP) from text, a file, or a web page, in the project language |
+| `/flight:rfp-review [file]` | Review an RFP blind for gaps and weak points, then work your answers into it |
 | `/flight:log-activity` | Scan project activity into `activity-log-<user>.md` (reuses fusion's log if present) |
 | `/flight:cadence` | Analyse logs into two topic lists — recent (7 days) + recurring by churn — at `flight-workbench/cadence-<user>.md` |
 | `/flight:cleanup` | Strip closed/stale tasks from your task list, archive the strippings |
