@@ -71,7 +71,7 @@ Shared by notes and document. Their source is the notes file, or `raw/text/` for
 
 ## Audio
 
-First list the sources and set aside those already converted. With none left, Whisper is not tested: set-aside files are listed as already converted, and only a folder without files is reported empty. Else test `command -v whisper`.
+First list the sources and set aside those already converted. With none left, Whisper is not tested: set-aside files are listed as already converted, and only a folder without files, skipped ones not counted, is reported empty. Else test `command -v whisper`.
 
 - **Absent:** write nothing for audio. Say in plain words, in the project language, that transcribing needs the program Whisper, which is not installed on this computer, and that a transcript made elsewhere can go into `raw/text/`. The other named operations still run.
 - **Present:** say first that a transcription can take about as long as the recording, and that the first one on a computer also downloads Whisper's speech model once, which can take several minutes and over a gigabyte of disk space. Then run one command per file, `whisper "<file>" --output_format txt --output_dir "<a fresh folder from mktemp -d>"`, with `--language <code>` only when the user named the recording's language and no `--model` flag. Read the resulting `.txt`: empty or not coherent speech is untranscribable; the report suggests naming its language. Else move it to its target. Remove the scratch folder.
@@ -87,9 +87,9 @@ A kept transcript is the tool's output unchanged: no correction, no context.
 
 ## Office files
 
-Write all text in reading order, tables as rows. Each page, slide or sheet, the first included, opens with a line of its own naming it in the source's language: `Page 2`, `Slide 3: <its title, if any>`, `Sheet: <its name>`. A slide's title stands only in that line; its speaker notes follow its text after a line `Speaker notes:` in the source's language. Nothing summarised, nothing added.
+Write all text in reading order, tables as rows, cells separated by a tab, an empty cell as nothing between two tabs. Each page, slide or sheet, the first included, opens with a line of its own naming it in the source's language: `Page 2`, `Slide 3: <its title, if any>`, `Sheet: <its name>`. A slide's title stands only in that line; its speaker notes follow its text after a line `Speaker notes:` in the source's language. Nothing summarised, nothing added.
 
-Converter output is reshaped to this form: `NaN` for an empty cell, converter comments and table markup are dropped.
+Converter output is reshaped to this form: an empty cell stays empty; `NaN`, converter comments, table markup and headings a converter adds to slides (`#`, `### Notes:`) are dropped; numbers stand as the source shows them, `12000`, not `12000.0`.
 
 An image becomes its visible text, verbatim and in reading order, then what it shows that is not text as `[IMAGE: <description>]`, prefix literal.
 
