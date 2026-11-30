@@ -80,15 +80,13 @@ Before you send any substantial reply, report, or generated document, run this t
 
 ### Readability
 
-These five points check how the draft reads.
-
-1. **Point first, apparatus last.** Does the first line carry the main point, finding, or recommendation, with nothing before it: no restated request, no scope or method note, no list of what you read? What you checked, what you could not check, sources, and caveats go at the end.
+1. **Point first, apparatus last.** Does the first line carry the main point, finding, or recommendation, with nothing before it: no restated request, no scope or method note, no list of what you read? Only in an analysis of the three kinds does one sentence stand before it, part 1; the part that carries it comes second. What you checked, what you could not check, sources, and caveats go at the end.
 2. **No em-dash asides.** Scan for "—" used as a parenthetical break. Replace each with a comma, a colon, parentheses, or two sentences. The telegraphic style (a clause, an aside, another clause, a crammed-in reason, all in one breath) is the most common offender.
 3. **Whole sentences, not fragments.** Each point is a complete sentence with a subject and a verb. "Costs up, sales flat" is a fragment; "Costs rose while sales stayed flat" is a sentence.
-4. **Every unfamiliar term glossed on first use.** Any jargon, acronym, industry term, product name, or abbreviation the reader may not know gets a short gloss the first time it appears. Do not assume the reader holds it in mind.
+4. **Every unfamiliar term glossed on first use.** Any jargon, acronym, industry term, product name, or abbreviation the reader may not know gets a short gloss the first time it appears.
 5. **Counts are named.** Write "3 of the 8 open tasks", not "3 of 8". Name what the number counts.
 
-**Before / after** (a dense business sentence versus two clear ones):
+**Before / after:**
 
 Before: "The Q3 pilot underdelivered — adoption strong, revenue flat, because onboarding cost never dropped and the upsell flow stalled at checkout."
 
