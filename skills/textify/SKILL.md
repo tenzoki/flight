@@ -20,7 +20,7 @@ Five operations, always in this order; paths are relative to `./pipeline/`.
 
 Exactly one case applies, tested in this order:
 
-1. The request names one or more operations: run each.
+1. The request names one or more operations: run each, plus audio and notes if it also asks for the whole pipeline.
 2. Else it asks for the whole pipeline: run audio and notes.
 3. Else, an empty request included: ask one question listing the five operations. Nothing runs.
 
@@ -44,7 +44,7 @@ Existing folders and their files stay untouched. Nothing else is created.
 Shared by audio, notes and office, each a `<kind>`.
 
 - **Sources:** every file at any depth below `raw/<kind>/`. Names starting with `.` or `~$` are skipped silently.
-- **Target:** `raw/text/<path below raw/<kind>/>/<full file name>.txt`, so `raw/audio/q3/call.m4a` becomes `raw/text/q3/call.m4a.txt`. No date-time prefix, flight's one exception: the fixed name shows what is already converted.
+- **Target:** `raw/text/<kind>/<path below raw/<kind>/>/<full file name>.txt`, so `raw/audio/q3/call.m4a` becomes `raw/text/audio/q3/call.m4a.txt`. No date-time prefix, flight's one exception: the fixed name shows what is already converted.
 - **Existing target:** a file under `raw/text/` is never overwritten. Its source is listed as already converted, unless the request says to redo that file or all files.
 - **Empty or missing source folder:** say so in one line and go on.
 - **Failure:** an unreadable or untranscribable file gets no target and is listed with the reason. The run continues.
@@ -66,9 +66,9 @@ Install nothing unless the user says so.
 Test `command -v whisper`.
 
 - **Absent:** write nothing for audio. Say in plain words, in the project language, that transcribing needs the program Whisper, which is not installed on this computer, and that a transcript made elsewhere can go into `raw/text/`. The other named operations still run.
-- **Present:** say first that a transcription can take about as long as the recording. Then run one command per file, `whisper "<file>" --output_format txt --output_dir "<a fresh folder from mktemp -d>"`, with `--language <code>` only when the user named the recording's language and no `--model` flag. Move the resulting `.txt` to its target.
+- **Present:** say first that a transcription can take about as long as the recording. Then run one command per file, `whisper "<file>" --output_format txt --output_dir "<a fresh folder from mktemp -d>"`, with `--language <code>` only when the user named the recording's language and no `--model` flag. Read the resulting `.txt`: empty or not coherent speech is untranscribable; the report suggests naming its language. Else move it to its target. Remove the scratch folder.
 
-The transcript is the tool's output unchanged: no correction, no context.
+A kept transcript is the tool's output unchanged: no correction, no context.
 
 ## Notes
 
@@ -87,16 +87,17 @@ Pictures embedded inside Office files are not read.
 
 ## Document
 
-- **Sources:** the files or folder under `raw/text/` the request names, else every file there. None: say so and stop this operation.
+- **Sources:** the files or folder under `raw/text/` the request names, else every file at any depth there. None: say so and stop this operation.
 - **Language:** the request's, else the `**Language:**` line of the project's `CLAUDE.md`, default English.
 - **Style:** `./flight-workbench/stilwerk/professional-voice-<LANG>.yaml`, else the intent of its `-en` file, else plain, precise prose.
 - **File:** `./pipeline/output/<prefix>-<topic>.md`, prefix from `date +"${FLIGHT_FILE_PREFIX:-%Y-%m-%d_%H-%M}"`. A file in `output/` is never overwritten: an existing name gets `-2`, `-3`, … before `.md`.
 - **Shape:** the title, then an opening paragraph whose first sentence carries the main point. Sections by subject, not by source file. No metadata block, preamble or naming of the sources before the end.
 - **Precise:** figures, dates and names as the text gives them. Nothing invented. Where sources contradict each other, both are stated.
+- **Added or unknown is marked:** content in neither `raw/text/` nor the context (a gloss, role) is wrapped `[ADDED: <text>]`. What needs a guess (a date without year or anchor, "by Friday", an unnamed role) stays as given, followed by `[OPEN: <what is missing>]`, prefix literal, text in the document's language.
 - **Compact:** each fact once. No speech filler, repetition or small talk from transcripts.
-- **Readable without context:** no reference to "the recording", "the notes" or "as discussed". Abbreviations and internal terms glossed at first use, people named with their role where the text gives one, dates absolute.
+- **Readable without context:** no reference to "the recording", "the notes" or "as discussed". Abbreviations and internal terms glossed at first use, people named with their role where the text gives one, dates absolute where the text allows.
 - **Marks:** `[ADDED: …]` and `[IMAGE: …]` stay as they stand.
-- **Metadata:** last in the file and only there. A `---` rule, then `**Key:** value` lines, keys in the document's language: the time generated (from `date +"%Y-%m-%d %H:%M"`); the source files as paths below `pipeline/`; the context used, or that none was; and, only when the document holds them, the number of `[ADDED:` passages and one sentence saying the assistant supplied them, not the source.
+- **Metadata:** last in the file and only there. A `---` rule, then `**Key:** value` lines, keys in the document's language: the time generated (from `date +"%Y-%m-%d %H:%M"`); the source files as paths below `pipeline/`; the context used, or that none was; and, each only when the document holds them, the number of `[ADDED:` passages with one sentence, quoting no mark, saying the assistant supplied them, not the source, and the number of `[OPEN:` marks.
 
 ## Context
 
