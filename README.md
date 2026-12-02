@@ -88,6 +88,13 @@ flight          # starts Claude Code with the pilot agent loaded
   3. In the Style bullet, delete " and to text for a model, where completeness overrides profile glosses and cuts of required content", change "any substantial reply, document, prompt or brief" to "any substantial reply or document", and delete " in text for people".
   4. Delete the whole line that starts with "- **Reading before writing:**".
 
+### After updating: projects set up with v0.15.2 or earlier
+
+The deliverable rule in `CLAUDE.md` now gives way to a location the command being run names, so `/flight:textify` writes its documents to `pipeline/output/` and `/flight:cadence` to `flight-workbench/` even where a model reads `CLAUDE.md` literally. `/flight:start` does not change an existing `CLAUDE.md`, so fix that project's `CLAUDE.md` in one of two ways:
+
+- **Simplest:** replace the section "How flight behaves in this project (for Claude)" with the same section from the current template, as described above.
+- **By hand:** in the line that starts with "- **Where deliverables go:**", change "unless the user names a location. Never under `flight-workbench/`." to "unless the user or the command being run names a location. Without such a location, never under `flight-workbench/`." This wording dates from v0.5.0; if your line does not contain the quoted text exactly, use the simplest way instead.
+
 ### Where flight installs
 
 The one-line installer writes to exactly two places — both in your home folder, nothing system-wide and nothing inside Claude Code's plugin cache:
