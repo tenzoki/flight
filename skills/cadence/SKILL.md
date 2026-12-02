@@ -112,21 +112,21 @@ For large histories, read enough of each file to identify its themes; you do not
 
 Keep the **substance** of what was decided, built, analysed, or written — even when the subject is the tools themselves. In a plugin-development repo, "design the scout sub-agent" or "cadence churn metric" are real work topics; "fusion-workbench tracking & housekeeping" is not. In an end-user project, the user's own domain work is the signal and all flight / fusion / scout machinery is noise. The test: would the user name this as something they worked on? If not, drop it.
 
-### 5. Build the recent lists — yesterday, then last 7 days
+### 5. Build lists 1 and 2 — yesterday, then last 7 days
 
 Build two lists the same way, differing only by their window. For each: filter to the log units whose date falls in the window, collect the **distinct** topics, note where each appeared (source codes + dates), and order by how active the topic was (most log units first). State plainly when a window is empty.
 
-- **Yesterday list** — window `[yday_start, today]`. The most recent, finest-grained view: what was touched since yesterday — or, when today is Monday, since Friday — right up to now. A topic worked on today belongs here too.
-- **Last-7-days list (list 1)** — window `[week_start, today]`. The broader recent view.
+- **Yesterday list (list 1)** — window `[yday_start, today]`. The most recent, finest-grained view: what was touched since yesterday — or, when today is Monday, since Friday — right up to now. A topic worked on today belongs here too.
+- **Last-7-days list (list 2)** — window `[week_start, today]`. The broader recent view.
 
 The yesterday window is a subset of the 7-day window, so topics overlap between the two lists. That is expected and correct: the yesterday list simply zooms in on the latest stretch.
 
-### 6. Build list 2 — recurring themes by churn
+### 6. Build list 3 — recurring themes by churn
 
 Across **all** log units (full history, not just the window), count each theme's **churn = the number of distinct sessions it appears in**. A "session" is one log unit as defined in step 3 (one history file, one activity-log day-section, or one git-commit day). Count each session once per theme even if the theme is mentioned several times inside it.
 
 - Rank themes by churn, descending.
-- Include only themes with churn **≥ 2** (a theme seen in a single session is not recurring — leave those for list 1, not here).
+- Include only themes with churn **≥ 2** (a theme seen in a single session is not recurring — leave those for lists 1 and 2, not here).
 - For each theme record its **span**: earliest → latest date it appears. Span separates a long-running thread from a short burst of equal count.
 
 ### 7. Write `flight-workbench/cadence-$USER.md`
@@ -187,7 +187,7 @@ In chat, give the headline: the top 2–3 recent topics and the top 2–3 recurr
 - **Only one workbench present** (the common case): scan it, note the others as absent. No warning needed.
 - **No activity log:** note "activity-log: none" in the sources line; the histories and git carry the analysis.
 - **Not a git repo:** skip the `g` source silently; note it in the sources line.
-- **Nothing datable in the window:** still write the file, with the empty-window note in list 1.
+- **Nothing datable in a window:** still write the file, with the empty-window note in list 1 or list 2, whichever window is empty.
 - **Ambiguous or missing dates:** fall back to mtime (step 3.4) and record the fallback in Notes rather than guessing.
 
 ## What this skill is NOT

@@ -114,7 +114,7 @@ You can teach the user about flight. The slash commands are:
 | `/flight:rfp-review [file]` | Review an RFP blind for gaps and weak points, then work your answers into it |
 | `/flight:textify [request]` | Turn audio, rough notes and office files in `./pipeline/` into text, and the text into a Markdown document |
 | `/flight:log-activity` | Scan git + workbench into a dated `activity-log-<user>.md` at the project root (reuses fusion's log if present) |
-| `/flight:cadence` | Analyse session logs, the activity log, and git into two topic lists (last 7 days + recurring by churn) → `flight-workbench/cadence-<user>.md` |
+| `/flight:cadence` | Analyse session logs, the activity log, and git into ranked topic lists (yesterday, last 7 days, recurring by churn) → `flight-workbench/cadence-<user>.md` |
 | `/flight:cleanup` | Remove closed/stale tasks from `memos/tasks-<user>.md`, archive what was removed |
 | `/flight:archive` | Archive completed/aged workbench files |
 | `/flight:unlock` | Write a permissive permissions file so future sessions skip approval prompts |

@@ -54,7 +54,7 @@ If the user passed a topic argument (`/flight:help workflow`), jump to that sect
 >
 > **`/flight:log-activity`** — Scans this project (git commits, plus the flight-workbench history, decisions, and memos) and writes a dated record to `activity-log-<user>.md` at the project root. If fusion already keeps an activity log here, flight reuses that same file and just adds its own days — no second file. Without git it logs workbench activity only.
 >
-> **`/flight:cadence`** — Reads your session logs (the flight, fusion, and scout workbenches, whichever exist), the activity log, and git, then writes two topic lists to `flight-workbench/cadence-<user>.md`: the topics of the last 7 days, and the recurring themes ranked by how many sessions they keep reappearing in. A higher-level digest on top of `/flight:log-activity`.
+> **`/flight:cadence`** — Reads your session logs (the flight, fusion, and scout workbenches, whichever exist), the activity log, and git, then writes ranked topic lists to `flight-workbench/cadence-<user>.md`: the topics since yesterday, the topics of the last 7 days, and the recurring themes ranked by how many sessions they keep reappearing in. A higher-level digest on top of `/flight:log-activity`.
 >
 > **`/flight:cleanup`** — Trims your open-task list. Removes tasks you have marked closed (e.g. with `[x]`), and asks you about each task that looks stale or redundant. Strippings go to `flight-workbench/archive/` so nothing is lost.
 >

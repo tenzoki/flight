@@ -145,7 +145,7 @@ After that, just talk. When done, `/flight:land` closes the session cleanly.
 | `/flight:rfp-review [file]` | Review an RFP blind for gaps and weak points, then work your answers into it |
 | `/flight:textify [request]` | Turn audio, rough notes and office files in `./pipeline/` into text, and the text into a Markdown document |
 | `/flight:log-activity` | Scan project activity into `activity-log-<user>.md` (reuses fusion's log if present) |
-| `/flight:cadence` | Analyse logs into two topic lists — recent (7 days) + recurring by churn — at `flight-workbench/cadence-<user>.md` |
+| `/flight:cadence` | Analyse logs into ranked topic lists (yesterday, last 7 days, recurring by churn) at `flight-workbench/cadence-<user>.md` |
 | `/flight:cleanup` | Strip closed/stale tasks from your task list, archive the strippings |
 | `/flight:archive` | Move old workbench files into a timestamped archive bundle |
 | `/flight:unlock` | Write a permissive permissions file so future sessions skip approval prompts |
