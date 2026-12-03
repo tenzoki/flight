@@ -133,7 +133,7 @@ After that, just talk. When done, `/flight:land` closes the session cleanly.
 | `/flight:memo <text>` | Capture an open task (or a longer memo) |
 | `/flight:rfp-write <source>` | Write a request for proposal (RFP) from text, a file, or a web page, in the project language |
 | `/flight:rfp-review [file]` | Review an RFP blind for gaps and weak points, then work your answers into it |
-| `/flight:check-claims [file]` | Check each claim that something is missing against the original project files, then correct the contradicted sentences |
+| `/flight:check-claims [file]` | Check each claim that something is missing against the original project files, then propose corrections and apply the ones you confirm |
 | `/flight:textify [request]` | Turn each recording, note, office file or text in `./pipeline/raw/` into a Markdown document in `output/`, and file the original in `done/` |
 | `/flight:log-activity` | Scan project activity into `activity-log-<user>.md` (reuses fusion's log if present) |
 | `/flight:cadence` | Analyse logs into ranked topic lists (yesterday, last 7 days, recurring by churn) at `flight-workbench/cadence-<user>.md` |
