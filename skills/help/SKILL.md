@@ -19,7 +19,7 @@ If the user passed a topic argument (`/flight:help workflow`), jump to that sect
 > 3. Just talk to me: analyse a document, draft something, discuss an idea.
 > 4. When you are done, type `/flight:land` to close the session cleanly.
 >
-> **Commands:** `/flight:start`, `/flight:land`, `/flight:memo`, `/flight:rfp-write`, `/flight:rfp-review`, `/flight:textify`, `/flight:log-activity`, `/flight:cadence`, `/flight:cleanup`, `/flight:archive`, `/flight:unlock`, `/flight:help`. `/flight:help commands` says what each one does.
+> **Commands:** `/flight:start`, `/flight:land`, `/flight:memo`, `/flight:rfp-write`, `/flight:rfp-review`, `/flight:check-claims`, `/flight:textify`, `/flight:log-activity`, `/flight:cadence`, `/flight:cleanup`, `/flight:archive`, `/flight:unlock`, `/flight:help`. `/flight:help commands` says what each one does.
 >
 > More on one topic: `/flight:help <topic>`, with workflow / commands / files / language / style / tasks.
 
