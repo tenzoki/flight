@@ -50,7 +50,7 @@ If the user passed a topic argument (`/flight:help workflow`), jump to that sect
 >
 > **`/flight:rfp-review [file]`** — Checks an RFP with fresh eyes, without the material it was written from, and lists gaps and weak points as numbered questions, the blocking ones first. You answer by number and I work the answers into the RFP.
 >
-> **`/flight:textify [request]`** — Works in a `pipeline/` folder inside the folder you are in; "create the pipeline" sets it up. I turn recordings in `raw/audio/` into text, complete rough notes from `raw/notes/` and mark every passage I added as `[ADDED: …]`, convert office files, PDFs and images in `raw/office/` to text when you ask, and build a compact document in `output/` from the text in `raw/text/` when you ask. Recordings need the program Whisper on your computer; without it I say so and do the rest.
+> **`/flight:textify [request]`** — Works in a `pipeline/` folder inside the folder you are in; "create the pipeline" sets it up. Put recordings in `raw/audio/`, rough notes in `raw/notes/`, office files, PDFs and images in `raw/office/`, and your own writing in `raw/text/`. I turn each file into one revised Markdown document in `output/`, and each subfolder into one document, with any pictures it needs beside it; every passage I added is marked `[ADDED: …]`. Each original then moves to `done/`, with a plain-text copy beside it. A file I cannot read stays in `raw/`, and I tell you why. Recordings need the program Whisper on your computer; without it they stay in `raw/`, I say so and do the rest.
 >
 > **`/flight:log-activity`** — Scans this project (git commits, plus the flight-workbench history, decisions, and memos) and writes a dated record to `activity-log-<user>.md` at the project root. If fusion already keeps an activity log here, flight reuses that same file and just adds its own days — no second file. Without git it logs workbench activity only.
 >
@@ -73,7 +73,7 @@ If the user passed a topic argument (`/flight:help workflow`), jump to that sect
 > ├── CLAUDE.md                        ← project language and facts (read every session)
 > ├── <prefix>-<your-deliverable>.md   ← documents flight produces for you (project root, default location)
 > ├── .claude/settings.local.json      ← optional, written by /flight:unlock
-> ├── pipeline/                        ← optional, created by /flight:textify (raw/ for your material, output/ for the documents)
+> ├── pipeline/                        ← optional, created by /flight:textify (raw/ for your material, output/ for the documents, done/ for the finished originals)
 > └── flight-workbench/                ← internal scaffolding for flight's own tracking
 >     ├── history/                     ← one file per session, the durable record (auto-logged)
 >     ├── decisions/                   ← important choices you asked me to track
