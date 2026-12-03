@@ -352,27 +352,3 @@ blacklist:
       sie dem Leser dienen. Nicht jeden Abschnitt oder Absatz in
       Einleitung-Hauptteil-Schluss-Miniaturen zwängen. Absatzlängen
       variieren.
-
-# Beispieltexte (hybrid: extract + include)
-examples:
-  - path: ../examples/consulting-reference-de.md
-    note: "Starke deutschsprachige Beratungsreferenz einsetzen: Beiträge aus Harvard Business Manager, Strategy&-Veröffentlichungen, oder eigene Fusion/Beyond-Agile-Texte"
-    extract: true
-    include: false
-    weight: 1.0
-
-# Gegenbeispiele
-anti_examples:
-  - path: ../examples/corporate-memo-de.md
-    note: "Steif, buzzword-lastig, unpersönlich"
-    include: false
-
-  - path: ../examples/ai-generated-de.md
-    note: "Überstrukturiert, schematisch, unpersönlich"
-    include: false
-
-# Einstellungen
-settings:
-  fit_threshold: 0.85
-  max_iterations: 5
-  excerpt_length: 500
