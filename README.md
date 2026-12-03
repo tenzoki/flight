@@ -77,23 +77,9 @@ flight          # starts Claude Code with the pilot agent loaded
 
 `/flight:start` creates a `flight-workbench/` folder, copies the style profiles, initializes `CLAUDE.md` (if missing), and tells you what's on your plate.
 
-### After updating: projects set up with v0.11.0 or v0.12.0
+### After updating: projects set up with an older flight
 
-`/flight:start` never overwrites an existing `CLAUDE.md`, so updating flight does not change one that is already there. v0.13.0 took back a reading rule that v0.11.0 and v0.12.0 wrote into the flight section of `CLAUDE.md`. If you ran `/flight:start` in a project under one of those versions, fix that project's `CLAUDE.md` in one of two ways:
-
-- **Simplest:** replace the section "How flight behaves in this project (for Claude)" with the same section from the current template, [`templates/CLAUDE.md.template`](https://github.com/tenzoki/flight/blob/main/templates/CLAUDE.md.template) on GitHub. With the one-line installer, the same file is also in your install folder (`flight --where` shows where).
-- **By hand:** these steps match the v0.12.0 wording. If your `CLAUDE.md` does not contain each quoted text exactly, use the simplest way above instead. Each text to delete starts with a space; delete that space too.
-  1. Change "Users, often non-technical, shape your tone, not your thoroughness." to "The user is typically non-technical."
-  2. In the Workbench bullet, delete " reading extracts (`extracts/`),".
-  3. In the Style bullet, delete " and to text for a model, where completeness overrides profile glosses and cuts of required content", change "any substantial reply, document, prompt or brief" to "any substantial reply or document", and delete " in text for people".
-  4. Delete the whole line that starts with "- **Reading before writing:**".
-
-### After updating: projects set up with v0.15.2 or earlier
-
-The deliverable rule in `CLAUDE.md` now gives way to a location the command being run names, so `/flight:textify` writes its documents to `pipeline/output/` and `/flight:cadence` to `flight-workbench/` even where a model reads `CLAUDE.md` literally. `/flight:start` does not change an existing `CLAUDE.md`, so fix that project's `CLAUDE.md` in one of two ways:
-
-- **Simplest:** replace the section "How flight behaves in this project (for Claude)" with the same section from the current template, as described above.
-- **By hand:** in the line that starts with "- **Where deliverables go:**", change "unless the user names a location. Never under `flight-workbench/`." to "unless the user or the command being run names a location. Without such a location, never under `flight-workbench/`." This wording dates from v0.5.0; if your line does not contain the quoted text exactly, use the simplest way instead.
+Nothing to do. flight's behaviour is defined by its pilot agent, which every update refreshes. A project's `CLAUDE.md` holds only facts about the project, such as its language, and the section "How flight behaves in this project (for Claude)" that older versions wrote there no longer governs. To save a little context in every session, you may replace that section with the short current template, [`templates/CLAUDE.md.template`](https://github.com/tenzoki/flight/blob/main/templates/CLAUDE.md.template) (with the one-line installer it is also in your install folder, which `flight --where` shows), keeping your `**Language:**` line.
 
 ### Where flight installs
 
@@ -132,6 +118,8 @@ If you prefer the built-in plugin system (note: it uses git, which can fail when
 /plugin install flight@tenzoki-plugins
 ```
 
+This route gives you the slash commands, but a plain `claude` session does not start the pilot agent, and flight's conventions are defined there, not in `CLAUDE.md`.
+
 After that, just talk. When done, `/flight:land` closes the session cleanly.
 
 ## The slash commands
@@ -155,7 +143,7 @@ After that, just talk. When done, `/flight:land` closes the session cleanly.
 
 ```
 your-project/
-├── CLAUDE.md                        ← project language + flight conventions
+├── CLAUDE.md                        ← project language and facts
 ├── <prefix>-<your-deliverable>.md   ← documents flight produces for you (project root, default location)
 ├── .claude/settings.local.json      ← optional, written by /flight:unlock
 ├── pipeline/                        ← optional, created by /flight:textify (raw/ for your material, output/ for the documents)

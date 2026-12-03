@@ -70,7 +70,7 @@ If the user passed a topic argument (`/flight:help workflow`), jump to that sect
 >
 > ```
 > your-project/
-> ├── CLAUDE.md                        ← project language + flight conventions (read every session)
+> ├── CLAUDE.md                        ← project language and facts (read every session)
 > ├── <prefix>-<your-deliverable>.md   ← documents flight produces for you (project root, default location)
 > ├── .claude/settings.local.json      ← optional, written by /flight:unlock
 > ├── pipeline/                        ← optional, created by /flight:textify (raw/ for your material, output/ for the documents)

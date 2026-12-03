@@ -135,7 +135,7 @@ Across **all** log units (full history, not just the window), count each theme's
 mkdir -p ./flight-workbench
 ```
 
-This path takes precedence over the project CLAUDE.md's deliverable rule. Overwrite the file each run — it is a fresh snapshot, not an append log. Structure:
+This path takes precedence over the general deliverable rule, and over any copy of that rule in the project's CLAUDE.md. Overwrite the file each run — it is a fresh snapshot, not an append log. Structure:
 
 ```markdown
 # Cadence — <$USER>

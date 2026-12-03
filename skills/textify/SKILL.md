@@ -44,7 +44,7 @@ Existing folders and their files stay untouched. Nothing else is created.
 Shared by audio, notes and office, each a `<kind>`.
 
 - **Sources:** every file at any depth below `raw/<kind>/`. Names starting with `.` or `~$` are skipped silently.
-- **Target:** `raw/text/<kind>/<path below raw/<kind>/>/<full file name>.txt`, so `raw/audio/q3/call.m4a` becomes `raw/text/audio/q3/call.m4a.txt`. No date-time prefix: the fixed name shows what is already converted. This path takes precedence over the project CLAUDE.md's deliverable rule.
+- **Target:** `raw/text/<kind>/<path below raw/<kind>/>/<full file name>.txt`, so `raw/audio/q3/call.m4a` becomes `raw/text/audio/q3/call.m4a.txt`. No date-time prefix: the fixed name shows what is already converted. This path takes precedence over the general deliverable rule, and over any copy of that rule in the project's CLAUDE.md.
 - **Existing target:** a file under `raw/text/` is never overwritten unless the request says to redo that file or all files; otherwise its source is listed as already converted.
 - **Empty or missing source folder:** say so in one line and go on.
 - **Failure:** an unreadable or untranscribable file gets no target and is listed with the reason. The run continues.
@@ -100,7 +100,7 @@ Pictures embedded inside Office files are not read.
 - **Sources:** the files or folder under `raw/text/` the request names, else every file at any depth there. None: say so and stop this operation.
 - **Language:** the request's, else the `**Language:**` line of the project's `CLAUDE.md`, default English.
 - **Style:** `./flight-workbench/stilwerk/professional-voice-<LANG>.yaml`, else the intent of its `-en` file, else plain, precise prose.
-- **File:** `./pipeline/output/<prefix>-<topic>.md`, prefix from `date +"${FLIGHT_FILE_PREFIX:-%Y-%m-%d_%H-%M}"`. A file in `output/` is never overwritten: an existing name gets `-2`, `-3`, … before `.md`. This path takes precedence over the project CLAUDE.md's deliverable rule.
+- **File:** `./pipeline/output/<prefix>-<topic>.md`, prefix from `date +"${FLIGHT_FILE_PREFIX:-%Y-%m-%d_%H-%M}"`. A file in `output/` is never overwritten: an existing name gets `-2`, `-3`, … before `.md`. This path takes precedence over the general deliverable rule, and over any copy of that rule in the project's CLAUDE.md.
 - **Shape:** the title, then an opening paragraph whose first sentence carries the main point. Sections by subject, not by source file. No metadata block, preamble or naming of the sources before the end.
 - **Precise:** figures, dates and names as the text gives them, or as the context corrects them under Added content. Nothing invented. Where sources contradict each other, both are stated.
 - **Added or unknown is marked:** added content, a gloss the text does not give included, as under Added content. What needs a guess (a date without year or anchor, "by Friday", a role mentioned without the person who holds it) stays as given, followed by `[OPEN: <what is missing>]`, prefix literal, text in the document's language. Dates missing the same year or anchor share one mark, at the first, naming them all. A person named without a role needs no mark.

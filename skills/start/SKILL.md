@@ -1,5 +1,5 @@
 ---
-description: Initialize the flight workbench in the current project directory. Creates ./flight-workbench/ with subfolders (history, decisions, memos, archive, stilwerk), copies the stylometric profiles, initializes CLAUDE.md (flight's conventions/instruction file) from the template if missing, then reports any open tasks from flight-workbench/memos/tasks-<user>.md. Run once per project, or re-run any time to refresh the stilwerk profiles and verify the layout. Idempotent — never overwrites user content.
+description: Initialize the flight workbench in the current project directory. Creates ./flight-workbench/ with subfolders (history, decisions, memos, archive, stilwerk), copies the stylometric profiles, initializes CLAUDE.md (the project's language and facts) from the template if missing, then reports any open tasks from flight-workbench/memos/tasks-<user>.md. Run once per project, or re-run any time to refresh the stilwerk profiles and verify the layout. Idempotent — never overwrites user content.
 allowed-tools: [Read, Write, Bash, Edit, AskUserQuestion]
 ---
 
@@ -58,9 +58,9 @@ The plugin version is read from `<plugin-root>/.claude-plugin/plugin.json` so th
 
 Check if `./CLAUDE.md` exists.
 
-**If it does NOT exist:** copy the template from the plugin at `<plugin-root>/templates/CLAUDE.md.template` to `./CLAUDE.md`. The template is the system-prompt-extension that makes the default Claude session in this project behave as flight; without it, future sessions will not know about flight's conventions.
+**If it does NOT exist:** copy the template from the plugin at `<plugin-root>/templates/CLAUDE.md.template` to `./CLAUDE.md`. The template carries only per-project facts (the project language, where tasks and memos live); flight's behaviour is defined by the pilot agent, not by this file.
 
-**If it already exists:** read it. Do NOT overwrite. The user has already curated content here. Report to the user: "Found existing CLAUDE.md — keeping it as is."
+**If it already exists:** read it. Do NOT overwrite. The user has already curated content here. Report to the user: "Found existing CLAUDE.md — keeping it as is." A flight section in it written by an older version needs no change: it no longer governs flight's behaviour.
 
 ## Step 5b — Migrate legacy task/memo data out of CLAUDE.md (one-time)
 
@@ -135,7 +135,7 @@ Output a short, action-first summary. Lead with **what the user can do next**:
 > - <recent session line 1>
 > - <recent session line 2>
 >
-> **Details:** Workbench at `./flight-workbench/`; CLAUDE.md at project root (language + flight conventions only); open tasks at `flight-workbench/memos/tasks-<user>.md`; style profiles under `flight-workbench/stilwerk/`; this session's history at `flight-workbench/history/<TS>-session.md`. Type `/flight:help` for a tour.
+> **Details:** Workbench at `./flight-workbench/`; CLAUDE.md at project root (project language and facts only); open tasks at `flight-workbench/memos/tasks-<user>.md`; style profiles under `flight-workbench/stilwerk/`; this session's history at `flight-workbench/history/<TS>-session.md`. Type `/flight:help` for a tour.
 
 If there are no open tasks, say so explicitly and prompt for input:
 
