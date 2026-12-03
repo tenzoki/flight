@@ -105,6 +105,7 @@ Pictures embedded in PDF and Office files are extracted into the scratch folder 
 Every source's text is revised:
 
 - **Language work is unmarked:** whole sentences, spelling, abbreviations written out, order kept; in an office file, PDF or image, only running text, while page, slide and sheet lines, table rows and `[IMAGE:]` marks stay.
+- Words completing a fragment are language work; a new fact is an addition.
 - An unreadable passage stays verbatim; a guess at it is an addition and is wrapped.
 - Figures, dates and names come from the source or the context, never from a guess.
 - **Language:** text keeps its source's language; no translation.
