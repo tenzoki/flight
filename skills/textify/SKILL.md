@@ -43,7 +43,7 @@ Existing folders and their files stay untouched. Nothing else is created.
 - **Unit:** one entry directly below `raw/<kind>/`: a file is a unit of its own; a folder is one unit, every source below it, read as one context. A folder without sources is left as it is.
 - **Order:** audio, notes, office, text; by name within a kind.
 - **Done path:** `done/<kind>/<path below raw/<kind>/>`.
-- **Already converted:** every source has a byte-identical file at its done path (`cmp -s`). Unless the request says to redo it or all, the unit stays in `raw/`, listed as already converted.
+- **Already converted:** every source has a byte-identical file (`cmp -s`) at its done path or at a `-<n>` name Placing a file gives that path. Unless the request says to redo it or all, the unit stays in `raw/`, listed as already converted.
 - **Empty or missing kind folder:** say so in one line and go on.
 
 ## Placing a file
@@ -62,9 +62,9 @@ Each pending unit in scope, in this order:
 
 1. Make a scratch folder with `mktemp -d`.
 2. Read each source into its raw text in the scratch folder. A failure is listed with its reason and the source stays; the run continues. No source converted: nothing is written, the unit stays.
-3. Settle every name before the first write: the document, each converted source's done path, and its raw text `<its name in done/>.txt` beside it.
-4. Write the document; copy the pictures it uses.
-5. Move each converted source to its done path (`mkdir -p` its parent) and write its raw text beside it. When every source of a context moved, the files skipped by name move too and the emptied folder is removed.
+3. Settle every name before the first write, in turn: the document, each picture it uses under `output/<stem>/`, then per converted source its done path and its raw text `<its name in done/>.txt` beside it. Under Placing a file, a name settled earlier in this unit is taken: neither free nor identical.
+4. Write the document, its links naming the settled pictures; copy each picture to its settled name.
+5. Move each converted source to its done path (`mkdir -p` its parent) and write its raw text beside it. When every source of a context moved, every other file below its folder, inside folders skipped by name too, moves to its done path under Placing a file. Then only empty folders are removed, bottom-up with `rmdir`, never `rm -r`. Nothing is deleted: a folder `rmdir` refuses stays.
 6. Remove the scratch folder.
 
 An interrupted run leaves the document written and its sources still in `raw/`.
@@ -92,7 +92,7 @@ Whisper is tested (`command -v whisper`) only when a pending unit in scope holds
 
 For every office file, PDF and image.
 
-Write all text in reading order, tables as rows, cells separated by a tab, an empty cell as nothing between two tabs. Each page, slide or sheet, the first included, opens with a line of its own naming it in the source's language: `Page 2`, `Slide 3: <its title, if any>`, `Sheet: <its name>`. A slide's title stands only in that line; its speaker notes follow its text after a line `Speaker notes:` in the source's language. Nothing summarised, nothing added.
+Write all text in reading order, tables as rows, cells separated by a tab, an empty cell as nothing between two tabs. Each page, slide or sheet, the first included, opens with a line of its own naming it in the source's language: `Page 2`, `Slide 3: <its title, if any>`, `Sheet: <its name>`. A slide's title stands only in that line; its speaker notes follow its text after a line `Speaker notes:` in the source's language. Nothing summarised; additions only as under Added content.
 
 Converter output is reshaped to this form: an empty cell stays empty; `NaN`, converter comments, table markup and headings a converter adds to slides (`#`, `### Notes:`) are dropped; numbers stand as the source shows them, `12000`, not `12000.0`.
 
@@ -139,4 +139,4 @@ Used only when the request asks for it: text typed in chat or a file the user na
 
 ## Report in chat
 
-In the project language: for create, the new folders; per converted unit, the document's path and where its sources went; units already converted; sources not converted, with the reason, still in `raw/`, and for a context that a later run makes a separate document of them; the Whisper sentence when it applies; pictures in PDF or Office files that were not read. Nothing else.
+In the project language: for create, the new folders; per converted unit, the document's path and where its sources went; units already converted; sources not converted, with the reason, still in `raw/`, and for a context that a later run makes a separate document of them; a context folder left in `raw/`, with why; the Whisper sentence when it applies; pictures in PDF or Office files that were not read. Nothing else.
