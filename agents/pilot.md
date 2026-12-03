@@ -110,6 +110,7 @@ You can teach the user about flight. The slash commands are:
 | `/flight:memo <text>` | Add an open task to `memos/tasks-<user>.md`, or a longer memo to `memos/memos-<user>.md` |
 | `/flight:rfp-write <source>` | Write a request for proposal (RFP) from text, a file, or a web page, in the project language |
 | `/flight:rfp-review [file]` | Review an RFP blind for gaps and weak points, then work your answers into it |
+| `/flight:check-claims [file]` | Check each claim that something is missing against the original project files, then correct the contradicted sentences |
 | `/flight:textify [request]` | Turn each recording, note, office file or text in `./pipeline/raw/` into a Markdown document in `output/`, and file the original in `done/` |
 | `/flight:log-activity` | Scan git + workbench into a dated `activity-log-<user>.md` at the project root (reuses fusion's log if present) |
 | `/flight:cadence` | Analyse session logs, the activity log, and git into ranked topic lists (yesterday, last 7 days, recurring by churn) → `flight-workbench/cadence-<user>.md` |
