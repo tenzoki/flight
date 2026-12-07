@@ -91,8 +91,8 @@ Note in the final report which sources were found and which were absent.
 Each **log unit** is one dated thing: one history file, one `## YYYY-MM-DD` day-section in the activity log, or one git commit. Derive its date in this order:
 
 1. **Filename date token** on history files. Two conventions appear, parse both:
-   - flight: `2026-06-14_10-58-session.md` → `2026-06-14`
-   - fusion/scout: `260614-1058-orchestrator-session.md` → `20YY-MM-DD` from the leading `YYMMDD`
+   - `YYMMDD-hhmm` (flight's current default, fusion, scout): `260614-1058-session.md` → `20YY-MM-DD` from the leading `YYMMDD`
+   - legacy flight `YYYY-MM-DD_HH-MM`, still accepted for older files: `2026-06-14_10-58-session.md` → `2026-06-14`
 2. **`## YYYY-MM-DD` headers** inside the activity log — one unit per day-section.
 3. **Commit date** for git units (the `%ad` field above).
 4. **Fallback:** if a history file has no parseable date token, read its mtime: `date -r <file> +%Y-%m-%d`.

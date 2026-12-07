@@ -26,7 +26,7 @@ If the file does not exist, or has no tasks (only the placeholder), tell the use
 For each task line, classify as:
 
 - **Closed** — line starts with `- [x]`, `- ✓`, `- [DONE]`, `- [done]`, or contains `(closed)`, `(done)`, `(resolved)`, or `RESOLVED` at end. These will be removed without asking.
-- **Stale-looking** — line has a date prefix matching the project's `FLIGHT_FILE_PREFIX` shape (default `YYYY-MM-DD_HH-MM`) and the date is more than 30 days old AND nothing in the line indicates it is recurring or pinned. Flag for user review.
+- **Stale-looking** — line has a date prefix matching the project's `FLIGHT_FILE_PREFIX` shape (default `YYMMDD-hhmm`; also accept the legacy `YYYY-MM-DD_HH-MM` form older lines carry) and the date is more than 30 days old AND nothing in the line indicates it is recurring or pinned. Flag for user review.
 - **Redundant** — two or more tasks reference the same subject (substring similarity heuristic). Flag the group for user review.
 - **Current** — everything else. Keep.
 
@@ -58,7 +58,7 @@ For redundant groups, present the group together and ask which to keep (if any) 
 
 ## Step 5 — Write the archive file
 
-Get timestamp: `date +"${FLIGHT_FILE_PREFIX:-%Y-%m-%d_%H-%M}"` (env var overrides default; default renders as `YYYY-MM-DD_HH-MM`). Run it in the shell and use the output verbatim — never a time from your own sense of "now" (your clock is UTC and would be off by the local offset). Create:
+Get timestamp: `date +"${FLIGHT_FILE_PREFIX:-%y%m%d-%H%M}"` (env var overrides default; default renders as `YYMMDD-hhmm`). Run it in the shell and use the output verbatim — never a time from your own sense of "now" (your clock is UTC and would be off by the local offset). Create:
 
 ```
 ./flight-workbench/archive/<prefix>-cleanup-strippings.md

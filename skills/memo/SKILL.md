@@ -49,7 +49,7 @@ Append the new task as a markdown list item with a date prefix:
 - [<prefix>] <task text>
 ```
 
-Get the timestamp from `date +"${FLIGHT_FILE_PREFIX:-%Y-%m-%d_%H-%M}"` (env var `FLIGHT_FILE_PREFIX` overrides the default; default renders as `YYYY-MM-DD_HH-MM`). If the file still holds the placeholder line `(No open tasks yet...)`, remove that line first.
+Get the timestamp from `date +"${FLIGHT_FILE_PREFIX:-%y%m%d-%H%M}"` (env var `FLIGHT_FILE_PREFIX` overrides the default; default renders as `YYMMDD-hhmm`). If the file still holds the placeholder line `(No open tasks yet...)`, remove that line first.
 
 After updating, confirm to the user:
 

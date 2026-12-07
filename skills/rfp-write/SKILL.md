@@ -33,7 +33,7 @@ One round. Ask no follow-up question.
 
 - **Language:** the `**Language:**` line of the project's `CLAUDE.md`, default English.
 - **Style:** `./flight-workbench/stilwerk/professional-voice-<LANG>.yaml`, `<LANG>` the language's two-letter code. Without that file, apply the intent of the `-en` file; without both, write plain, precise prose.
-- **File:** `./<prefix>-rfp-<topic>.md` at the project root, prefix from `date +"${FLIGHT_FILE_PREFIX:-%Y-%m-%d_%H-%M}"`.
+- **File:** `./<prefix>-rfp-<topic>.md` at the project root, prefix from `date +"${FLIGHT_FILE_PREFIX:-%y%m%d-%H%M}"`.
 
 Section 1 follows the title directly and its first sentence says what is bought: no metadata block, no preamble, no naming of the source. The sections stand in the bidder's reading order, headings in the project language:
 

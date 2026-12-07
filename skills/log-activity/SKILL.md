@@ -72,7 +72,7 @@ a) **Git commits** (`g`) — only if this is a git repository. Mirror fusion's a
 
 b) **Workbench files** (`h`, `d`, `m`) — only scan directories that exist:
    - `ls -la` each directory to get modification times.
-   - Parse filenames for embedded timestamps. Flight's default file prefix is `YYYY-MM-DD_HH-MM` (e.g. `2026-06-08_07-15-session.md` → June 8, 07:15); the prefix is configurable via `FLIGHT_FILE_PREFIX`, so also accept the fusion-style `YYMMDD-HHMM` pattern (e.g. `260608-0715-...` → June 8, 07:15) for files written under other conventions.
+   - Parse filenames for embedded timestamps. Flight's default file prefix is `YYMMDD-hhmm` (e.g. `260608-0715-session.md` → June 8, 07:15). Also accept the legacy `YYYY-MM-DD_HH-MM` form that older flight files carry (e.g. `2026-06-08_07-15-session.md` → June 8, 07:15); the prefix is configurable via `FLIGHT_FILE_PREFIX`, so fall back to the file's mtime when neither form matches.
    - For `flight-workbench/history/*-session.md`, read the `## Summary` one-liner (or `## Log` entries) for the day's theme.
    - For `flight-workbench/memos/`, use dated `##` sections inside `memos-$USER.md` and date-prefixed lines in `tasks-$USER.md`.
 

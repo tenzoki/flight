@@ -1,12 +1,12 @@
 ---
-description: Archive completed or aged workbench files into flight-workbench/archive/<prefix>-<slug>/ (prefix from env var FLIGHT_FILE_PREFIX, default YYYY-MM-DD_HH-MM). Supports natural-language description ("archive everything older than April", "archive the closed decisions") or pre-defined tiers (recent / mid / deep). Surveys, proposes, asks for confirmation, then moves. Use when the workbench has grown crowded and you want to thin it out without deleting anything.
+description: Archive completed or aged workbench files into flight-workbench/archive/<prefix>-<slug>/ (prefix from env var FLIGHT_FILE_PREFIX, default YYMMDD-hhmm). Supports natural-language description ("archive everything older than April", "archive the closed decisions") or pre-defined tiers (recent / mid / deep). Surveys, proposes, asks for confirmation, then moves. Use when the workbench has grown crowded and you want to thin it out without deleting anything.
 argument-hint: [tier or natural-language description]
 allowed-tools: [Read, Write, Bash, Edit, AskUserQuestion]
 ---
 
 # /flight:archive — thin out the workbench
 
-Move completed or aged files in the workbench into a single timestamped archive bundle. Nothing is deleted — everything stays on disk under `flight-workbench/archive/<prefix>-<slug>/` and can be retrieved any time. The `<prefix>` is the project's configured date-time prefix (env var `FLIGHT_FILE_PREFIX`, default `%Y-%m-%d_%H-%M` → `YYYY-MM-DD_HH-MM`).
+Move completed or aged files in the workbench into a single timestamped archive bundle. Nothing is deleted — everything stays on disk under `flight-workbench/archive/<prefix>-<slug>/` and can be retrieved any time. The `<prefix>` is the project's configured date-time prefix (env var `FLIGHT_FILE_PREFIX`, default `%y%m%d-%H%M` → `YYMMDD-hhmm`).
 
 This is **distinct from `/flight:cleanup`**:
 - `/flight:cleanup` operates on CLAUDE.md's open-task list only.
@@ -25,7 +25,7 @@ For natural-language scope, parse the user's text to determine: date range (olde
 
 ## Step 2 — Survey
 
-Walk `flight-workbench/history/`, `flight-workbench/memos/`, and `flight-workbench/decisions/`. For each file, check the mtime and filename date prefix. Build a candidate list of files that match the scope.
+Walk `flight-workbench/history/`, `flight-workbench/memos/`, and `flight-workbench/decisions/`. For each file, check the mtime and filename date prefix (accept both the current default `YYMMDD-hhmm` and the legacy `YYYY-MM-DD_HH-MM` form older files carry). Build a candidate list of files that match the scope.
 
 **Never include** in candidates:
 - `flight-workbench/.flight-setup`
@@ -66,12 +66,12 @@ If the candidate list is empty:
 
 ## Step 4 — Generate the archive slug
 
-Build a short kebab-case slug describing the scope (`older-than-14d`, `mid-tier`, `closed-decisions`, `pre-april-2026`, etc.). Get the timestamp: `date +"${FLIGHT_FILE_PREFIX:-%Y-%m-%d_%H-%M}"` (env var `FLIGHT_FILE_PREFIX` overrides the default). Run it in the shell and use the output verbatim — never a time from your own sense of "now" (your clock is UTC and would be off by the local offset).
+Build a short kebab-case slug describing the scope (`older-than-14d`, `mid-tier`, `closed-decisions`, `pre-april-2026`, etc.). Get the timestamp: `date +"${FLIGHT_FILE_PREFIX:-%y%m%d-%H%M}"` (env var `FLIGHT_FILE_PREFIX` overrides the default). Run it in the shell and use the output verbatim — never a time from your own sense of "now" (your clock is UTC and would be off by the local offset).
 
 Create the archive bundle directory:
 
 ```bash
-TS="$(date +"${FLIGHT_FILE_PREFIX:-%Y-%m-%d_%H-%M}")"
+TS="$(date +"${FLIGHT_FILE_PREFIX:-%y%m%d-%H%M}")"
 SLUG="<slug>"
 mkdir -p "./flight-workbench/archive/${TS}-${SLUG}/history" "./flight-workbench/archive/${TS}-${SLUG}/memos" "./flight-workbench/archive/${TS}-${SLUG}/decisions"
 ```

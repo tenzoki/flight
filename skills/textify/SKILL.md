@@ -124,7 +124,7 @@ One per unit, from the raw texts and pictures of its converted sources.
 
 - **Language:** the request's, else the `**Language:**` line of the project's `CLAUDE.md`, default English.
 - **Style:** `./flight-workbench/stilwerk/professional-voice-<LANG>.yaml`, else the intent of its `-en` file, else plain, precise prose.
-- **File:** `./pipeline/output/<prefix>-<topic>.md`, prefix from `date +"${FLIGHT_FILE_PREFIX:-%Y-%m-%d_%H-%M}"`, topic from the content, placed under Placing a file.
+- **File:** `./pipeline/output/<prefix>-<topic>.md`, prefix from `date +"${FLIGHT_FILE_PREFIX:-%y%m%d-%H%M}"`, topic from the content, placed under Placing a file.
 - **Shape:** the title, then an opening paragraph whose first sentence carries the main point. Sections by subject, not by source file, in a context too. No metadata block, preamble or naming of the sources before the end.
 - **Pictures:** a picture showing something the document needs is copied into `output/<stem>/`, `<stem>` the document's final name without `.md`, made when used, and shown where its content belongs as `![<what it shows>](<stem>/<file>)`, the destination in angle brackets when it holds a space. A source picture keeps its name, an extracted one becomes `<source file name>-image-<n>.<ext>`; both follow the placing rule.
 - **Precise:** figures, dates and names as the text gives them, or as the context corrects them under Added content. Nothing invented. Where sources contradict each other, both are stated.
