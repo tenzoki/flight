@@ -161,7 +161,7 @@ your-project/
 
 Your deliverables — analyses, summaries, drafts, slide decks, anything flight produces for you — sit at the project root next to `CLAUDE.md`, easy to find. `flight-workbench/` is internal scaffolding for flight's own tracking; you do not need to look in there day-to-day.
 
-Every file flight creates carries a date-time prefix: `<prefix>-<name>.<ext>`. The default prefix renders as `YYMMDD-hhmm` (format `%y%m%d-%H%M`, e.g. `260528-0450`). You can override it by setting the environment variable `FLIGHT_FILE_PREFIX` to a `date(1)` strftime string — e.g. `export FLIGHT_FILE_PREFIX='%Y%m%d-%H%M%S'` for full-year + seconds precision. Default keeps existing projects working; change it only on a clean project, or you will get inconsistent sort order.
+Every file flight creates carries a date-time prefix: `<prefix>-<name>.<ext>`. The default prefix renders as `YYMMDD-hhmm` (format `%y%m%d-%H%M`, e.g. `260528-0450`). You can override it by setting the environment variable `FLIGHT_FILE_PREFIX` to a `date(1)` strftime string — e.g. `export FLIGHT_FILE_PREFIX='%Y%m%d-%H%M%S'` for full-year + seconds precision. Since v0.17.1 the default is `YYMMDD-hhmm`; files already named under the old `YYYY-MM-DD_HH-MM` default stay as they are and flight still reads them, but the two forms sort separately. To keep the old names, set `export FLIGHT_FILE_PREFIX='%Y-%m-%d_%H-%M'`.
 
 ## Language
 
